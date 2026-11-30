@@ -520,3 +520,47 @@ def test_recorded_shifted_goal_proof_corrects_original_target_not_satisfied_shif
     p[0]=(.857,0.,0.);n.complete=True;n.result=TaskResult.SUCCEEDED
     m.isTaskComplete();c[0]+=.6;m.isTaskComplete()
     assert len(n.sent)==2 and n.sent[-1][0]==m.target and m.final_corrections==1
+
+
+def test_recorded_two_second_grid_cadence_resumes_without_cancelling_or_budget_extension(motion):
+    m,n,c,p,_,_=motion
+    m.target=(.2,0.,0.);m._translation(p[0],m.target,'entry','finish')
+    deadline=m.deadline;m.grid_stamp=10;m.grid=single_cell_at(.10,.20)
+    m.isTaskComplete();first=m.margin_diagnostics['first_blocker'].copy()
+    m.grid=grid();m.grid_stamp=11;c[0]+=1.;m.isTaskComplete()
+    assert m.motion_paused and m.margin_diagnostics['clear_samples']==1
+    before=len(n.messages)
+    c[0]+=.5;m.isTaskComplete()
+    assert len(n.messages)==before  # No per-tick status spam or duplicate grid proof.
+    c[0]+=1.5;m.grid_stamp=12;m.isTaskComplete()
+    assert not m.motion_paused and n.cancels==0 and len(n.sent)==1 and m.deadline==deadline
+    assert m.margin_diagnostics['status']=='resumed'
+    assert m.margin_diagnostics['first_blocker']==first
+    assert m.margin_diagnostics['clear_grid_stamps_ns']==[11,12]
+    assert n.messages[-1]['margin_diagnostics']['first_blocker']==json.loads(json.dumps(first))
+
+
+def test_five_second_limit_keeps_first_blocker_and_never_accepts_same_grid_as_clear(motion):
+    m,n,c,p,_,_=motion
+    m.target=(.2,0.,0.);m._translation(p[0],m.target,'entry','finish')
+    m.grid_stamp=10;m.grid=single_cell_at(.10,.20);m.isTaskComplete()
+    first=m.margin_diagnostics['first_blocker'].copy()
+    m.grid=grid();c[0]+=1.;m.isTaskComplete()
+    assert m.margin_diagnostics['clear_samples']==0 and m.motion_paused
+    m.grid_stamp=11;c[0]+=1.;m.isTaskComplete()
+    c[0]+=3.01;m.isTaskComplete()
+    assert n.cancels==1 and m.margin_diagnostics['status']=='timeout'
+    assert m.margin_diagnostics['first_blocker']==first
+
+
+@pytest.mark.parametrize('cause',['stale','unknown','cancel'])
+def test_margin_pause_never_delays_stale_unknown_or_manual_cancel(motion,cause):
+    m,n,c,p,_,_=motion
+    m.target=(.2,0.,0.);m._translation(p[0],m.target,'entry','finish')
+    m.grid_stamp=10;m.grid=single_cell_at(.10,.20);m.isTaskComplete()
+    if cause=='stale':m._data=lambda:False
+    elif cause=='unknown':m.grid=single_cell_at(.10,.20,-1)
+    else:m.cancelTask()
+    c[0]+=.1;m.isTaskComplete()
+    assert n.cancels==1 and m.motion_paused
+    assert m.margin_diagnostics['status']==dict(stale='data_unavailable',unknown='hard_blocked',cancel='cancelled')[cause]

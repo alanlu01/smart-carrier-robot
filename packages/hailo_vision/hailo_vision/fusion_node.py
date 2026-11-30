@@ -637,6 +637,7 @@ class SensorFusionNode(Node):
             # 紀錄其他目標的歷史
             smooth_dist, track = self.target_ranges.observe(target,raw_dist,now)
             diagnostic.update(track=track,held_distance_m=round(smooth_dist,3))
+            diagnostic.update(self.target_ranges.diagnostics(track))
 
             # 禮讓邏輯 (人、車等)
             if cls_id in [0, 2, 3, 4]:

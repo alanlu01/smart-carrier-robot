@@ -103,6 +103,7 @@ class OptionalIdleRuntime:
         self.analysis_completed = False
         self.analysis_completed_at = None
         self.selected_standby = None
+        self.delivery_has_work = False
         self.parking_retry = StandbyRetryPolicy(retry_delay=2.)
         self.parking_attempts = 0
         self.parking_outcome = 'not_started'
@@ -571,6 +572,9 @@ class OptionalIdleRuntime:
                                    'idle_elapsed_sec': round(self.idle_clock.elapsed,1),
                                    'spin_guard': self.guard_report}
         payload['idle_clock'] = self.idle_clock.snapshot(time.monotonic())
+        payload['current_parking_reference'] = self._current_parking_reference()
+        payload['selected_standby_is_current'] = (payload['current_parking_reference'] is not None
+            and payload['current_parking_reference']==self.selected_standby)
         payload['data_resume'] = dict(data_only=self.localization_wait_data_only,
             pause_source_ns=self.localization_pause_source_ns,blocker=self.localization_resume_blocker,
             fresh_confirmation_sec=None if self.localization_fresh_since is None else
@@ -594,12 +598,21 @@ class OptionalIdleRuntime:
         self.status_pub.publish(message)
         self._log_people_state()
 
+    def _current_parking_reference(self):
+        # Diagnostic/display only: the original idle clock still owns evidence.
+        station=getattr(self.navigator,'station_navigation',None)
+        if (self.state!='idle' or self.motion or self.delivery_has_work
+                or getattr(station,'running',False) or self.idle_clock.point is None):return None
+        return dict(self.idle_clock.point)
+
     def _log_people_state(self):
         """Log transitions and bounded progress, never every detector frame."""
         if not self.config['people']['enabled']:
             return
         idle_reason=self.idle_clock.reason if self.state=='idle' else None
-        key = (self.state, self.reason, self.parking_attempts, self.parking_outcome,idle_reason)
+        parked=self._current_parking_reference()
+        key = (self.state, self.reason, self.parking_attempts, self.parking_outcome,idle_reason,
+               parked.get('name') if parked else None,self.delivery_has_work)
         now = time.monotonic()
         transition = key != self.log_key
         progress = self.state in ('observing', 'waiting_observation_stop', 'waiting_observation_retry',
@@ -613,17 +626,21 @@ class OptionalIdleRuntime:
         if not transition and not progress and not idle_progress:
             return
         self.log_key, self.last_progress_log = key, now
-        point = self.goal or {}
+        point = (parked or {}) if self.state=='idle' else (self.goal or {})
         text = ('🛑 人流動作停止中：'+reason_label(self.reason) if self.cancel_requested and self.motion
                 else people_status(self.state,self.reason,point,
                     math.degrees(self.spin_travel),self.parking_attempts,
                     self.spin_ready_blocker if self.spin_ready_blocker!='not_waiting' else ''))
-        if idle_progress:
+        if self.state=='idle' and parked is None:
+            text=('⏸️ 人流計時暫停：配送處理中' if self.delivery_has_work
+                  or getattr(getattr(self.navigator,'station_navigation',None),'running',False)
+                  else '💤 等待停靠後啟動人流計時')
+        if idle_progress and parked is not None:
             cooldown=max(0.,self.next_people_at-now)
             remaining=max(0.,self.config['people']['idle_before_observation_sec']-self.idle_clock.elapsed)
             text='💤 已停妥：'+str(self.idle_clock.point['name'])+'｜'+(
                 f'人流冷卻 {cooldown:.0f} 秒' if cooldown>0 else f'人流待機剩餘 {remaining:.0f} 秒')
-        elif self.state=='idle' and self.idle_clock.point is not None:
+        elif self.state=='idle' and parked is not None:
             labels={
                 'map_pose_outside_auxiliary_hysteresis':'⏸️ 人流計時暫停：定位座標調整中',
                 'confirming_stationary_map_correction':'⏳ 人流計時暫停：確認原地定位修正',
@@ -644,7 +661,7 @@ class OptionalIdleRuntime:
                   else '🛑 分析自旋停止中：等待新鮮資料' if self.cancel_requested and self.motion
                   else '⏸️ 分析自旋暫停：等待新鮮資料')
         cooldown=max(0.,self.next_people_at-now)
-        if self.state=='idle':
+        if self.state=='idle' and not self.delivery_has_work:
             event=(self.next_people_at,self.reason)
             first_insufficient=(self.reason=='insufficient_directional_demand'
                 and getattr(self,'_logged_insufficient',None)!=event)
@@ -1147,6 +1164,7 @@ class OptionalIdleRuntime:
     @timed_operation('optional_poll')
     def poll(self, has_work):
         """Cancel on unsafe data/new service work and drain before any new goal."""
+        self.delivery_has_work=bool(has_work)
         if has_work:
             self.idle_since = None
             self.idle_clock.leave_parking()

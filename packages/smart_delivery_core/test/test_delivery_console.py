@@ -66,3 +66,20 @@ def test_cancel_pending_console_does_not_claim_spin_is_still_analysing(runtime):
     n.get_logger=lambda:SimpleNamespace(info=lines.append)
     m._log_people_state()
     assert lines[0].startswith('🛑') and '分析中' not in lines[0]
+
+
+def test_idle_uses_current_parking_not_the_historical_people_choice(runtime):
+    m,n,_=runtime;lines=[]
+    n.get_logger=lambda:SimpleNamespace(info=lines.append)
+    m.selected_standby=m.goal=dict(name='座位',x=6.6,y=-.3,yaw=3.14159)
+    current=dict(name='CYCU EE',x=2.,y=5.18,yaw=0.)
+    m.idle_clock.point=dict(current);m.idle_clock.reason='counting_verified_stationary_parking'
+    m.reason='parked_at_selected_standby';m.last_progress_log=100.
+    m._log_people_state()
+    assert m._current_parking_reference()==current
+    assert not any('座位' in line for line in lines)
+    assert m.selected_standby['name']=='座位' and m.goal['name']=='座位'
+    lines.clear();m.delivery_has_work=True;m.idle_clock.leave_parking();m._log_people_state()
+    assert m._current_parking_reference() is None
+    assert any('配送處理中' in line for line in lines)
+    assert not any('已停妥' in line for line in lines)

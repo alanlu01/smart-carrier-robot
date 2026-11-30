@@ -141,7 +141,7 @@ class StationNavigation:
                               **self._ages(self.grid_at,self.grid_stamp,2.5))
         return self.grid is not None and self._fresh(self.grid_at,self.grid_stamp,2.5)
 
-    def _report(self, phase, reason='', *, force=False):
+    def _report(self, phase, reason='', *, force=False, console=True):
         self.phase = phase
         transition = self.last_report is None or self.last_report[0]!=phase
         same = (phase,reason)==self.last_report
@@ -155,7 +155,7 @@ class StationNavigation:
             'waiting_clearance':'⏳ 等待進出站通道',
             'settling':'⏳ 確認停妥','arrived':'✅ 停靠完成','failed':'⚠️ 進出站中止',
             'cancelled':'⏸️ 進出站已取消','transit':'➡️ 繼續導航','reached':'✅ 已抵達目標'}
-        if transition or time.monotonic()-self.last_console_at>=5.:
+        if console and (transition or time.monotonic()-self.last_console_at>=5.):
             label=getattr(self,'target_label','')
             if phase=='aligning':
                 degrees = math.degrees(angle_error(self.stage[2], self.align_anchor[2]))
@@ -206,6 +206,7 @@ class StationNavigation:
             policy_retries=getattr(self,'policy_retries',0),
             station_motion_inhibited=getattr(self,'motion_paused',False),
             margin_wait=getattr(self,'margin_wait',None),
+            margin_diagnostics=getattr(self,'margin_diagnostics',{}),
             deviation_guard=getattr(self,'deviation_guard',None),
             clearance_retries=getattr(self,'clearance_retries',0),
             translation_budget=(self.translation_budget.snapshot(time.monotonic())
@@ -275,6 +276,7 @@ class StationNavigation:
         self.policy_retries=0
         self.policy_retry=None
         self.margin_wait=None
+        self.margin_diagnostics={}
         self._pause_motion(False)
         self.clearance_retries = 0
         self.entry_target=self.entry_candidate=None
@@ -709,26 +711,67 @@ class StationNavigation:
         self.motion_paused=active
         self.pause_publisher.publish(Bool(data=active))
 
+    MARGIN_WAIT_SEC = 5.
+
+    def _margin_status(self, status, blocker=None):
+        """Retain the first obstruction; publish only state/evidence changes."""
+        now=time.monotonic()
+        previous=getattr(self,'margin_diagnostics',{})
+        wait=self.margin_wait
+        if wait is None and status=='hard_blocked':
+            previous={};self.margin_diagnostics={}
+        signature=(status,wait['clear_samples'] if wait else 0)
+        changed=signature!=(previous.get('status'),previous.get('clear_samples',0))
+        if not previous:
+            self.margin_diagnostics=dict(first_blocker=deepcopy(blocker),
+                first_costmap_stamp_ns=self.grid_stamp,
+                started_ros_stamp_ns=self.nav.get_clock().now().nanoseconds)
+        detail=self.margin_diagnostics
+        detail.update(status=status,last_blocker=deepcopy(blocker),
+            last_costmap_stamp_ns=self.grid_stamp,
+            clear_samples=signature[1],clear_grid_stamps_ns=list(wait['clear_stamps']) if wait else [],
+            elapsed_sec=round(max(0.,now-wait['start']),3) if wait else 0.,
+            limit_sec=self.MARGIN_WAIT_SEC)
+        if not changed:return
+        labels={'blocked':'⏸️ 餘裕受阻：停車重驗',
+            'waiting_stop':'⏳ 餘裕已清除：等待車輛停妥',
+            'clearing':f'⏳ 餘裕已清除：等待新地圖（{signature[1]}/2）',
+            'resumed':'▶️ 通道確認（2/2）：接續原目標',
+            'timeout':'⏳ 餘裕確認逾時：停妥後重驗',
+            'hard_blocked':'🛑 通道未通過：停止重驗'}
+        if status in labels:self.nav.get_logger().info(labels[status])
+        self._report(self.phase,self.last_report[1] if self.last_report else '',force=True,console=False)
+
     def _margin_transient(self, pose, blocker):
-        """Stop without cancelling for <=2.5s; resume on two clear grids only."""
+        """Stay stopped for <=5s; two clear fresh grids resume the same goal."""
         now=time.monotonic()
         if blocker and blocker.get('layer')!='margin':
-            self._pause_motion(True);return False
+            self._pause_motion(True);self._margin_status('hard_blocked',blocker);return False
         if self.margin_wait is None:
             if not blocker:return True
-            self.margin_wait=dict(start=now,clear_stamp=None,clear_samples=0)
+            self.margin_wait=dict(start=now,clear_stamp=None,clear_samples=0,clear_stamps=[],
+                source_after_ns=self.grid_stamp)
+            self.margin_diagnostics={}
             self._pause_motion(True)
-            self.nav.get_logger().info('⏸️ 進站餘裕待確認：短暫停車重驗')
         wait=self.margin_wait
-        if now-wait['start']>2.5:return False
+        if now-wait['start']>=self.MARGIN_WAIT_SEC:
+            self._margin_status('timeout',blocker);return False
         if blocker:
-            wait['clear_stamp']=None;wait['clear_samples']=0
+            wait['clear_stamp']=None;wait['clear_samples']=0;wait['clear_stamps']=[]
+            wait['source_after_ns']=max(wait['source_after_ns'],self.grid_stamp)
+            self._margin_status('blocked',blocker)
         elif self._stopped():
-            if wait['clear_stamp'] is None or self.grid_stamp>wait['clear_stamp']:
+            if (self.grid_stamp>wait['source_after_ns']
+                    and (wait['clear_stamp'] is None or self.grid_stamp>wait['clear_stamp'])):
                 wait['clear_stamp']=self.grid_stamp;wait['clear_samples']+=1
+                wait['clear_stamps'].append(self.grid_stamp)
             if wait['clear_samples']>=2:
-                self.margin_wait=None;self._pause_motion(False)
-                self.nav.get_logger().info('▶️ 進站通道穩定：接續原目標')
+                self._pause_motion(False);self._margin_status('resumed')
+                self.margin_wait=None
+            else:self._margin_status('clearing')
+        else:
+            wait['clear_stamp']=None;wait['clear_samples']=0;wait['clear_stamps']=[]
+            self._margin_status('waiting_stop')
         return True
 
     def _odom_pose(self):
@@ -858,6 +901,9 @@ class StationNavigation:
             self.nav.cancelTask()  # Compatibility with non-ROS test/legacy adapters.
 
     def cancelTask(self):
+        if (getattr(self,'margin_wait',None) is not None
+                and self.margin_diagnostics.get('status') not in ('timeout','hard_blocked','data_unavailable')):
+            self._margin_status('cancelled')
         self.cancelled = True
         if self.active_goal: self._cancel_native()
         else: self._finish(TaskResult.FAILED if self.failure else TaskResult.CANCELED,
@@ -903,6 +949,7 @@ class StationNavigation:
         if (self.active_goal and not completed and self.phase in ('departure','entry')
                 and not self.cancelled and not self.replan_pending):
             if pose is None or not data_ok:
+                if self.margin_wait is not None:self._margin_status('data_unavailable')
                 self.failure,self.data_unavailable = '平移資料逾時',True
                 self.cancelTask()
             elif abs(angle_error(pose[2],self.stage[2]))>.20:
@@ -965,6 +1012,9 @@ class StationNavigation:
             if not completed:
                 return False
             self.active_goal = False
+            if self.margin_wait is not None and self.margin_diagnostics.get('status') not in (
+                    'timeout','hard_blocked','data_unavailable','cancelled'):
+                self._margin_status('native_terminal')
             self.margin_wait=None
             self._pause_motion(False)
             result = self.nav.getResult()
