@@ -1,5 +1,21 @@
 # Smart Carrier Robot
 
+## Current recovery reference (2026-12-01)
+
+The running-software baseline is `5783aa94290b373caf5dd518956eba091ee4bda7`.
+The December recovery documentation does not change robot motion or runtime policy.
+
+- [Complete project technical record (Traditional Chinese)](docs/FlowCharge_technical_record_2026-12-01.md)
+- [Recovery scope, restore sequence and limitations](docs/recovery-and-backup-2026-12-01.md)
+- [Public backup inventory and checksums](docs/recovery-2026-12-01/inventory_public.json)
+- [Confirmed STM32 project and HEX/AXF hashes](docs/recovery-2026-12-01/stm32_inventory_public.json)
+- [Current STM32 source, Keil project and existing HEX/AXF](firmware/stm32/README.md)
+
+Private archives include credentials and application state and are deliberately
+kept off GitHub. This is a verified file-level capture, not an offline SD-card
+image or a completed bare-metal restore test. The August baseline below records
+the original import; its historical limitations are not a current feature list.
+
 ROS 2 monorepo for the Raspberry Pi side of the Smart Carrier project. It starts from a byte-for-byte verified snapshot of `~/dev_ws/src` taken on 2026-08-20 and integrates the cloud bridge without duplicating the existing power or navigation nodes.
 
 ## Repository layout

@@ -1,0 +1,10 @@
+**/Objects/*
+!**/Objects/*.hex
+!**/Objects/*.axf
+**/Listings/
+*.uvguix.*
+*.uvoptx
+*.bak
+*.dep
+JLinkLog*.txt
+JLinkSettings.ini

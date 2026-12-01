@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-12-01T10:31:56.529427+00:00",
+  "confirmed_current_project": "program_full_speed",
+  "confirmation": "User confirmed current flashed version on 2026-12-01; MCU flash not read back",
+  "archived_projects": [
+    "program_full_speed",
+    "program_gamma",
+    "program_half_speed",
+    "program_test_beta"
+  ],
+  "keil_device": "STM32F407VE",
+  "compiler": "ARMCC V5.06 update 6 build 750 (project configuration)",
+  "command_gains": {
+    "vx": 2.08,
+    "vy": 2.08,
+    "wz": 2.08
+  },
+  "verified_files": 860,
+  "archive_bytes": 48324067,
+  "archive_sha256": "6ec25efe7b0b7f18f381747c78a64bd38970a517280639594f83e653bc11b179",
+  "current_key_files": [
+    {
+      "path": "program_full_speed/project/Objects/SJRobot_center.axf",
+      "bytes": 466728,
+      "sha256": "dc4b82d724d198b0d4e45e27b8930e29d11202017a071dec6efff0112c1a6636"
+    },
+    {
+      "path": "program_full_speed/project/Objects/SJRobot_center.hex",
+      "bytes": 50030,
+      "sha256": "a56ec98328dd4668bfb0ebf7d5a541ccb6dfb9f55fad53a6894bdf7931e9b615"
+    },
+    {
+      "path": "program_full_speed/project/SJRobot_center.uvprojx",
+      "bytes": 20382,
+      "sha256": "5ab36b999cfcfb823449750d170d4d4c53b862cd97e47b395b38396941d48c22"
+    },
+    {
+      "path": "program_full_speed/User_program/main.c",
+      "bytes": 14944,
+      "sha256": "e216b31bc129d3583192b4220dd1c368f5f67eb426714a6369de2bb9aead46d0"
+    }
+  ]
+}

@@ -1,0 +1,580 @@
+{
+  "schema_version": 1,
+  "confirmed_current_project": "program_full_speed",
+  "operator_confirmed": "2026-12-01",
+  "mcu_flash_read_back": false,
+  "rebuilt_this_session": false,
+  "source_encoding_and_line_endings_preserved": true,
+  "keil_device": "STM32F407VE",
+  "compiler": "ARMCC V5.06 update 6 build 750 (project configuration)",
+  "command_gains": {
+    "vx": 2.08,
+    "vy": 2.08,
+    "wz": 2.08
+  },
+  "source_and_artifact_files": 112,
+  "bytes": 15876032,
+  "project_file_references_verified": true,
+  "files": [
+    {
+      "path": "CORE/core_cm4.h",
+      "bytes": 109142,
+      "sha256": "9b7fea7bd9d781849b22130db320b5946b73a4ccb1b297b179cff7e85447c2d9"
+    },
+    {
+      "path": "CORE/core_cm4_simd.h",
+      "bytes": 22735,
+      "sha256": "767a6d37afba9850afaf090faa2ff14730cb61beed8516ab9f3e72853c93a0e0"
+    },
+    {
+      "path": "CORE/startup_stm32f40_41xxx.s",
+      "bytes": 29548,
+      "sha256": "a2fc9270364ff052dfacb8793bb211b3f9178203d7c41265979af67777e4c8aa"
+    },
+    {
+      "path": "CORE/stm32f4xx.h",
+      "bytes": 704129,
+      "sha256": "683a5f57269dc49c4db5ef05be84cb3370aed4748092e8cd2bb674e30e94fa2a"
+    },
+    {
+      "path": "CORE/stm32f4xx_conf.h",
+      "bytes": 4593,
+      "sha256": "1de02ba948488f61e50a0d217390ec90c0459ed63944acb9854426904469152b"
+    },
+    {
+      "path": "CORE/stm32f4xx_it.c",
+      "bytes": 4361,
+      "sha256": "af445af7070dc5a56a18f1938512789a58fd85dfc11c4a742730fddb8887cb03"
+    },
+    {
+      "path": "CORE/stm32f4xx_it.h",
+      "bytes": 2193,
+      "sha256": "6a9a4d2e6249aed2e7432e11bd4f13e73f4fbc01e65493053cf7cc0875a06ca9"
+    },
+    {
+      "path": "CORE/system_stm32f4xx.c",
+      "bytes": 47781,
+      "sha256": "fd78b02ab4871dea7634942c7f11e8b4ebd735c8910ad56b32dfbeae20a26e84"
+    },
+    {
+      "path": "CORE/system_stm32f4xx.h",
+      "bytes": 2233,
+      "sha256": "50f5887a8d62d774e1bc3d0a2e8892dd43b5d200a2f6d9266f5b747d5810cb0f"
+    },
+    {
+      "path": "Drive_include/GPIO_int.h",
+      "bytes": 1733,
+      "sha256": "ffba20e248ccb7727511ed3beb28dadcd9d1b9af23762fab241aabf2dd70531c"
+    },
+    {
+      "path": "Drive_include/Sys.h",
+      "bytes": 3374,
+      "sha256": "9880f42c1da1ff7aba55baf6f69be0e7ff39912feae9eac931dedc08247e6644"
+    },
+    {
+      "path": "Drive_include/TIM1pwm.h",
+      "bytes": 2538,
+      "sha256": "bc5609d7e522c12058c6f515b9114e36cba2fa11728ac8c385bcf8c548b69653"
+    },
+    {
+      "path": "Drive_include/uart1.h",
+      "bytes": 419,
+      "sha256": "cbf2e17039dd701af5226cc71463c4eb0c7a74d683734923f2ea9a8853f02052"
+    },
+    {
+      "path": "Drive_include/uart2.h",
+      "bytes": 286,
+      "sha256": "c27f09912197d378e7af7746f261124643d370524337945d4edd915c1126b121"
+    },
+    {
+      "path": "Drive_program/GPIO_int.c",
+      "bytes": 14260,
+      "sha256": "f7f974c26ec9e8448569476ca78156457d7bb334a22bc8751360ef27cac51de8"
+    },
+    {
+      "path": "Drive_program/Sys.c",
+      "bytes": 1083,
+      "sha256": "6cc01d62fe8b556687cad2eb070ac59a9c399a2e61cead680746af7831a3e81b"
+    },
+    {
+      "path": "Drive_program/TIM1pwm.c",
+      "bytes": 3845,
+      "sha256": "1ba5536382a41444ff75d0164d888f96587263f04fb9594a3fca1e7ed790599d"
+    },
+    {
+      "path": "Drive_program/uart1.c",
+      "bytes": 4204,
+      "sha256": "39757012be90c753db7463cb41ae130df8d37a8e48b639794fceb40f33abfb6f"
+    },
+    {
+      "path": "Drive_program/uart2.c",
+      "bytes": 2074,
+      "sha256": "fbd921b4738bef81fe1a516cf74f9bfdfe06d652fc079de565eaecb381ea444c"
+    },
+    {
+      "path": "DSP_LIB/arm_cortexM4lf_math.lib",
+      "bytes": 11673458,
+      "sha256": "2215ccad8b9f35b627b1f37e0a71a4b9b03b0e4387e2814949a8f0ef2a77beac"
+    },
+    {
+      "path": "DSP_LIB/Include/arm_common_tables.h",
+      "bytes": 4676,
+      "sha256": "40239e782b2758200237e55d9f45f8e9c730d392420a8c3d238a768f0e810bfe"
+    },
+    {
+      "path": "DSP_LIB/Include/arm_const_structs.h",
+      "bytes": 3666,
+      "sha256": "4076fbd52ee52ec3acc8a366f71f5e91b30abc6ad66ea4d460af360e218e486e"
+    },
+    {
+      "path": "DSP_LIB/Include/arm_math.h",
+      "bytes": 242444,
+      "sha256": "33fc80e86cdf711f1f9d5e2816299be78bec89fd1006c239f608a119de739bff"
+    },
+    {
+      "path": "DSP_LIB/Include/core_cm0.h",
+      "bytes": 33042,
+      "sha256": "2db8fc81385fbda278f2ae67d0ce12f46e0b7582acea6623c9b2539987f5ab6a"
+    },
+    {
+      "path": "DSP_LIB/Include/core_cm0plus.h",
+      "bytes": 40429,
+      "sha256": "4f7f48bee2d3535231960c68b92e39606d08a5b18cc6b99c7c24b8c06bb03fac"
+    },
+    {
+      "path": "DSP_LIB/Include/core_cm3.h",
+      "bytes": 99832,
+      "sha256": "d823626778f32f3f2e7d20b4e2ec5b0c89b4e21b52049a636ab108dc9e89c1db"
+    },
+    {
+      "path": "DSP_LIB/Include/core_cm4.h",
+      "bytes": 109142,
+      "sha256": "9b7fea7bd9d781849b22130db320b5946b73a4ccb1b297b179cff7e85447c2d9"
+    },
+    {
+      "path": "DSP_LIB/Include/core_cm4_simd.h",
+      "bytes": 22735,
+      "sha256": "767a6d37afba9850afaf090faa2ff14730cb61beed8516ab9f3e72853c93a0e0"
+    },
+    {
+      "path": "DSP_LIB/Include/core_cmFunc.h",
+      "bytes": 17146,
+      "sha256": "77ac1af1083cc8f62ea260578108e22d6474cd2f9a1c398cad9988768bd29052"
+    },
+    {
+      "path": "DSP_LIB/Include/core_cmInstr.h",
+      "bytes": 20513,
+      "sha256": "198df99902af512ffb2a54a7aa3bce7642e8825a30b46b93b5fb6df88851c472"
+    },
+    {
+      "path": "DSP_LIB/Include/core_sc000.h",
+      "bytes": 41744,
+      "sha256": "0979921b80d4b92ede0a26ea1c82a22d51b6bb02c48b57b8af19c531377573fe"
+    },
+    {
+      "path": "DSP_LIB/Include/core_sc300.h",
+      "bytes": 98211,
+      "sha256": "a9fb716ce9278434882ccebb4b25f0fef070459cfef9afd9e1bf9ac78834ffcf"
+    },
+    {
+      "path": "FWLIB/inc/misc.h",
+      "bytes": 6924,
+      "sha256": "fe0b20dc5129ec5dbfeefdc0b552b6fd5f208e0fab3f64a0aac70819dcd08037"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_adc.h",
+      "bytes": 32880,
+      "sha256": "f5d6218c383f4c426f32d36c4263276c4baa11fac55e73a55420bc9c55182c13"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_can.h",
+      "bytes": 27318,
+      "sha256": "a3eebee84d8e739789de599b8fa90c608db7c2d28d04d1ef0199317930717120"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_crc.h",
+      "bytes": 2416,
+      "sha256": "a458fe147e54f913fdb8d9aac05248d96f2d7e1349ebfbbbf8078bba2c670fb4"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_cryp.h",
+      "bytes": 14481,
+      "sha256": "0da14dc2577ca24411dd476ff35cbc341e5d19760a13e642499b54298a21b23e"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_dac.h",
+      "bytes": 14946,
+      "sha256": "2c2eeb87b713a4d21a37b59685b9da057665cb793dc822c9a7b5139be7b3b84e"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_dbgmcu.h",
+      "bytes": 4296,
+      "sha256": "0db3db80fe1aa17e1f7cae45cc016a3023a7554f1653bc47ee96a25b0116b91a"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_dcmi.h",
+      "bytes": 12977,
+      "sha256": "cb9e75b2042d47a5ca20fc5102ffe2626faf8cab6bc7f29f42a24851347ac748"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_dma.h",
+      "bytes": 28882,
+      "sha256": "02341e80f9a541076afff5f63600926a687b8b56c5f934ae0236bbbf1fe54633"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_dma2d.h",
+      "bytes": 19692,
+      "sha256": "e482dc75e4239757fbaa35337d4c04072963a0716918058666249fa18cd1dbe1"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_exti.h",
+      "bytes": 8012,
+      "sha256": "2de6a414a32404eba150f6f06177a38fdd427e3b3eb35caf10f69927f4c055ff"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_flash.h",
+      "bytes": 24467,
+      "sha256": "186476404dc1aada0e990770dabc6545f9961503e5ae39890fdabfa92e8adf18"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_flash_ramfunc.h",
+      "bytes": 3275,
+      "sha256": "905ba4fcc88b977882b543f6f90583ad9f1e13c00962e21763bd5a603c1da494"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_fmc.h",
+      "bytes": 44924,
+      "sha256": "c29f56f845e699f12b020bf7e72aa404c5b5c2bd6bf9a5038b3e7c7e15f0be71"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_fsmc.h",
+      "bytes": 27181,
+      "sha256": "c2d804ef66ce58b29f4d2c0865cd6abdc7e56fa4c027059d48190bf8f9e1c2a0"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_gpio.h",
+      "bytes": 23548,
+      "sha256": "8ec09c73453016095f18f263da39ea1a8559419584bd2090740cebd69a67f867"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_hash.h",
+      "bytes": 10084,
+      "sha256": "ec91e634d86846684da5c52601dd396e61c66d6ed2ebac7f26056961ec4e8a04"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_i2c.h",
+      "bytes": 31939,
+      "sha256": "42e56d9bb2b111fdcd45e23a3b0ef4575f5a89198f5139a94f52526f5ab536f5"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_iwdg.h",
+      "bytes": 4323,
+      "sha256": "26ecc2a4b5bb925262181d7bd220ebaa5126bc928e6fb76c01e8f4a4664af47f"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_ltdc.h",
+      "bytes": 21191,
+      "sha256": "890de684fa058e3db1d516c613dba8258af56b5dafcd5eb6514bafa16393c6f0"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_pwr.h",
+      "bytes": 7728,
+      "sha256": "da06bc8d0e93935066b5528b8e90586569675af3ac508539dd58d474e98aacf7"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_rcc.h",
+      "bytes": 30063,
+      "sha256": "49a6285869951e419e529cdc33a431abf85c99168484f0bcd06e40a797137fbe"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_rng.h",
+      "bytes": 3958,
+      "sha256": "4ecdbb3008a0c1cdd9316df38d36306f823d2848d462609b748805f3d6b2d651"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_rtc.h",
+      "bytes": 40546,
+      "sha256": "5245d8b11c02355dfded024c7340258c9def3d1be7f9ea7e02572d80adc65aa1"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_sai.h",
+      "bytes": 25470,
+      "sha256": "b6469d9e0d3536aabd85962dda8b9caf9945c5a9717c170af908465f69d5e693"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_sdio.h",
+      "bytes": 22777,
+      "sha256": "81c9af6c0f4e5d0c9138ce830db23642896ea809240b42c12e83a138e7198c78"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_spi.h",
+      "bytes": 21178,
+      "sha256": "86785aa59c7ee4c0270493121f9fb5f24235f8dcdb199aee795078b7f7c4a6d1"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_syscfg.h",
+      "bytes": 8974,
+      "sha256": "d2c9dad92e7f50848b70c6b688c5d7e0ae76bbc4a2afd426e7994357cd8e29c3"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_tim.h",
+      "bytes": 51689,
+      "sha256": "01714c33a0fdbbd3f08c530684999765ed4843601aa1f29b2310e835a293c8df"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_usart.h",
+      "bytes": 17935,
+      "sha256": "41ab3ee4f6e7ed6d0afcbbbe9905ae6345fccd9b1deffa1346781806fb5a7c7d"
+    },
+    {
+      "path": "FWLIB/inc/stm32f4xx_wwdg.h",
+      "bytes": 3542,
+      "sha256": "2267624089c093cffe2915ef049a094374dc694a9752b59a0a31f38715d1ddff"
+    },
+    {
+      "path": "FWLIB/src/misc.c",
+      "bytes": 11443,
+      "sha256": "4d0b131e42b44e8ad0de1630acf5dccfa7800d2bd952933ea639d79faf3f08c9"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_adc.c",
+      "bytes": 69068,
+      "sha256": "ac9d43d23c44b234a2203f28b0e24fc817e5a9c59eec5609c957770657f6d92e"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_can.c",
+      "bytes": 60150,
+      "sha256": "ee493be61736abf05c1adfc2d0fdfa9a17d01cc8301bf3536a039e8731a5d09f"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_crc.c",
+      "bytes": 3596,
+      "sha256": "edb14d33fc0b461db9380676d14c6e535a1a39206b438d7f4077ab5b13e69dc1"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_cryp.c",
+      "bytes": 35493,
+      "sha256": "f249392f5d5f54a397544a51db27d26f5977896f88b030ff2fd4f6b9d748427f"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_cryp_aes.c",
+      "bytes": 58026,
+      "sha256": "1ef3b1397c81aa2abd6fa11ea5c220710d86d293aac85bb9e82b6618d8e52b80"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_cryp_des.c",
+      "bytes": 9822,
+      "sha256": "e4b6048d2ebf730044514600cf8be1148daa3aca3838c075e12acee385cc57aa"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_cryp_tdes.c",
+      "bytes": 10577,
+      "sha256": "fd68cc28275878f2d5ca9379c5d5f5a209489ea1deeb416745642d23b202b3e8"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_dac.c",
+      "bytes": 26804,
+      "sha256": "f65881fdf51dba20e8e5dc956edde8d325d5fba2a049f1b7f4a58d5ea354df96"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_dbgmcu.c",
+      "bytes": 6809,
+      "sha256": "6d52c2340b90a58bf05314591c9106a5762e710fcdc2bd3d2bdbc0451f8e837b"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_dcmi.c",
+      "bytes": 18782,
+      "sha256": "4cd5a99febfb55ff767250bd1cd621bc04e2b621dcb2d56e3a02f7a396ff6cf0"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_dma.c",
+      "bytes": 52917,
+      "sha256": "2dc54e5901a2656cb625f7aeba4f7698cc17ca340734ed1003d984bee6d945df"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_dma2d.c",
+      "bytes": 27165,
+      "sha256": "58cbce6a92f758dadd61346820d298284f1f14ed2bb5e6302c556e3f17255abd"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_exti.c",
+      "bytes": 9828,
+      "sha256": "5332622af20155911e12a2db864654876c85aeab2a20cd7d61b1534f97c18b6e"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_flash.c",
+      "bytes": 63033,
+      "sha256": "ee5408119f707b47e79494ee8dd8bd09947ca509a870aa4a1bf83e9b317b8a33"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_flash_ramfunc.c",
+      "bytes": 5444,
+      "sha256": "2dcc1ccb798b8cb8b317a33a4ef34107a4823469c9d07916edcdc5c52a4f7e38"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_fmc.c",
+      "bytes": 56568,
+      "sha256": "38355d585c3eb717ab3daac73f7078cd17194c4adf67c0238d20fee0dc60f760"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_fsmc.c",
+      "bytes": 41831,
+      "sha256": "5f840f6216e6f97d31cdb1024bf57a7f2c358d1bd364797b45cde29a18002433"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_gpio.c",
+      "bytes": 25202,
+      "sha256": "3043fe9e52501fad9cea9afa95e741f0697d658471d930610447623784e80bf8"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_hash.c",
+      "bytes": 26630,
+      "sha256": "645ec11bfb03f52de89450bbf14042657be8504f2f54c68426c2385d506da106"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_hash_md5.c",
+      "bytes": 9594,
+      "sha256": "4bed23ec56bd12431204ce0219e83abe83a71c6d4f70dda88a37bfb439645786"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_hash_sha1.c",
+      "bytes": 9793,
+      "sha256": "97a30d33395a82b908b66a88347c0b21be3161c8574fd66d71c6f162822201b4"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_i2c.c",
+      "bytes": 54393,
+      "sha256": "cbb0d1331f42fd179b6ddc4a72a177ac0b41586225000a951b8d715af12ec739"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_iwdg.c",
+      "bytes": 9348,
+      "sha256": "cbbbd466c003924bde831d9ebc28799df523896f2d0d328e859e4273bb3397c7"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_ltdc.c",
+      "bytes": 39790,
+      "sha256": "53ef01c0ddd80d91af1e722f0dc081be03b98ee00f27309ae80f752cdb5b29a5"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_pwr.c",
+      "bytes": 37707,
+      "sha256": "edc6077e20529b7cacde29f2b07b361500b5977b8bc934e0d2764bb0709b2601"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_rcc.c",
+      "bytes": 98839,
+      "sha256": "4169568c167d701fada6c2366d2537c62d194dbe9a311e513fc9ff80061dc998"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_rng.c",
+      "bytes": 14060,
+      "sha256": "17031f7e9a3b55ae87077c4487f4c36290088d3af9c9612c297d58517900cd94"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_rtc.c",
+      "bytes": 102891,
+      "sha256": "7671f66c16f106d6e893b8a93711afca11f5e962d5275a5b8d1f906a74f727d3"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_sai.c",
+      "bytes": 46411,
+      "sha256": "11a946bc1a5cb735177817dda3e4420c63bbb4b9bd438f0459f5bacb8e9a699c"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_sdio.c",
+      "bytes": 38957,
+      "sha256": "e46169e982b2ad653a7093b2499878b7673e244fbbbc7d55af12080d23581534"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_spi.c",
+      "bytes": 52522,
+      "sha256": "d170e859aa5bba0bf09c28104dbe2c724f225cc0252ebe6a7327c2b0c0321224"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_syscfg.c",
+      "bytes": 9575,
+      "sha256": "50df08b1fa5afa13bc0e41eff85d2d40193a6992a5775f442cba99548d88a695"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_tim.c",
+      "bytes": 124732,
+      "sha256": "5148767f785e72eb404d137d9d9198e8a4458c4eca936cc449bcd86e1aa1c7e9"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_usart.c",
+      "bytes": 57949,
+      "sha256": "f76877834c69e6f44f6a5daa61191ae06c17ef19c80318b3e05542f7bd6d869c"
+    },
+    {
+      "path": "FWLIB/src/stm32f4xx_wwdg.c",
+      "bytes": 10492,
+      "sha256": "397a9852a8822903f7b0b11918466df36ccbd58b3eae3bef2e4342dfb2ebeadd"
+    },
+    {
+      "path": "Hardware_include/ultrasonic.h",
+      "bytes": 1256,
+      "sha256": "8dd90f31c669b7eb4aab8a3fbc9d91be355a3f9babebf1acfad12b79b800c516"
+    },
+    {
+      "path": "Hardware_include/y_motor.h",
+      "bytes": 950,
+      "sha256": "d104dd83f546bee80c8beae8c91a9564525af1c2cc22615fc5cd0bbc5cab5c08"
+    },
+    {
+      "path": "Hardware_program/ultrasonic.c",
+      "bytes": 6733,
+      "sha256": "00a44f20c4287f058778b6e32fff8f98772a2448f37fe256e2833dfb83bd50f2"
+    },
+    {
+      "path": "Hardware_program/y_motor.c",
+      "bytes": 1840,
+      "sha256": "d6c946a9288e26f7dce8abc4f91a0a790f7c5e1a727788e8f97cb80e2ec3d4b1"
+    },
+    {
+      "path": "project/DebugConfig/SJRobot_center_STM32F407VE.dbgconf",
+      "bytes": 2851,
+      "sha256": "3b95d61f76d8d903b61af89769499793969b89a16cf7987734dca09b993bb08b"
+    },
+    {
+      "path": "project/DebugConfig/SJRobot_center_STM32F407VE_1.0.1.dbgconf",
+      "bytes": 2804,
+      "sha256": "6cad85eacc0e21c594393904deea7162768d2e6a4f06bf1777cf8fa454d2b44e"
+    },
+    {
+      "path": "project/Objects/SJRobot_center.axf",
+      "bytes": 466728,
+      "sha256": "dc4b82d724d198b0d4e45e27b8930e29d11202017a071dec6efff0112c1a6636"
+    },
+    {
+      "path": "project/Objects/SJRobot_center.hex",
+      "bytes": 50030,
+      "sha256": "a56ec98328dd4668bfb0ebf7d5a541ccb6dfb9f55fad53a6894bdf7931e9b615"
+    },
+    {
+      "path": "project/RTE/Device/STM32F407VE/STM32F405_415_407_417_427_437_429_439.dbgconf",
+      "bytes": 2804,
+      "sha256": "6cad85eacc0e21c594393904deea7162768d2e6a4f06bf1777cf8fa454d2b44e"
+    },
+    {
+      "path": "project/RTE/Device/STM32F407VE/STM32F405_415_407_417_427_437_429_439.dbgconf.base@1.0.1",
+      "bytes": 2804,
+      "sha256": "6cad85eacc0e21c594393904deea7162768d2e6a4f06bf1777cf8fa454d2b44e"
+    },
+    {
+      "path": "project/SJRobot_center.uvprojx",
+      "bytes": 20382,
+      "sha256": "5ab36b999cfcfb823449750d170d4d4c53b862cd97e47b395b38396941d48c22"
+    },
+    {
+      "path": "User_include/main.h",
+      "bytes": 480,
+      "sha256": "401215e499224a14bf3fc86e26998f1202f4726d41ecdf8839d43e0d4b0c9446"
+    },
+    {
+      "path": "User_program/main.c",
+      "bytes": 14944,
+      "sha256": "e216b31bc129d3583192b4220dd1c368f5f67eb426714a6369de2bb9aead46d0"
+    }
+  ]
+}

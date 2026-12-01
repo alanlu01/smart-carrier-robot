@@ -1,0 +1,9 @@
+# Preserve the operator's original firmware bytes, encoding and CR/CRLF endings.
+program_full_speed/** -text -whitespace
+licenses/** -text -whitespace
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.lib binary
+*.hex binary
+*.axf binary
+*.pdf binary

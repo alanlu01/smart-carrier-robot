@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-01T10:31:36.736147+00:00",
+  "kind": "file_level_recovery_not_sd_image",
+  "robot_commit": "5783aa94290b373caf5dd518956eba091ee4bda7",
+  "robot_clean": true,
+  "tracked_files": 536,
+  "external_sources": [
+    {
+      "name": "camera_ros",
+      "commit": "ac71910ca47bd2110a26892a5bc1b2be664abe29",
+      "clean": true
+    },
+    {
+      "name": "rf2o_laser_odometry",
+      "commit": "313bb4c4123bcc0cc2e042f278312b19a3c46f31",
+      "clean": true
+    },
+    {
+      "name": "libcamera",
+      "commit": "06c385619acb10bbfb33f52f3abeb8f8c095f42b",
+      "clean": true
+    },
+    {
+      "name": "hailort-drivers",
+      "commit": "f840b6219230ec9a350444dbb903adbf0f63a373",
+      "clean": true
+    },
+    {
+      "name": "rpicam-apps",
+      "commit": "d34adeb63c7eb4117efca8d4ed7969dd1b6492b5",
+      "clean": true
+    }
+  ],
+  "kernel": "6.8.0-1060-raspi",
+  "hailort": "4.24.0",
+  "archives": [
+    {
+      "name": "workspace.tar.gz",
+      "bytes": 49221760,
+      "sha256": "3549a1147f1dfe24ffde5b436d00af9d4abcdd59d86e92307885c6e8a1ae39ee",
+      "files": 3206,
+      "manifest": "workspace.files.json",
+      "manifest_sha256": "0b2a96134bfc75a59357af4b1459be39fec3e285b39526176fbf42c04038a683",
+      "complete_tar_read": true,
+      "elapsed_sec": 9.64
+    },
+    {
+      "name": "system_boot_drivers.tar.gz",
+      "bytes": 507183744,
+      "sha256": "3e962ab426d903070f3d1ae3a319b97d26b6b5afb3537e78ab8cafc498960044",
+      "files": 69306,
+      "manifest": "system_boot_drivers.files.json",
+      "manifest_sha256": "a3f17556598f6640ccb61117132746f600352d09938db296eb1c92b840766a47",
+      "complete_tar_read": true,
+      "elapsed_sec": 81.18
+    },
+    {
+      "name": "manual_runtime_assets.tar.gz",
+      "bytes": 376204959,
+      "sha256": "2c10e6f3f0f4eb5ead500fe46dbf9460df6f6145bc318c55d99104009cfe3980",
+      "files": 5289,
+      "manifest": "manual_runtime_assets.files.json",
+      "manifest_sha256": "239f16dec6114f47183e0b90c6e643e3469a4c49f3af98fd6a80ad3343a15233",
+      "complete_tar_read": true,
+      "elapsed_sec": 33.76
+    },
+    {
+      "name": "private_configuration.tar.gz",
+      "bytes": 7904,
+      "sha256": "61f61415ba93e92a02fe9ce08ab2b79c1276e045477adc80cf6ac57febae58b1",
+      "files": 18,
+      "manifest": "private_configuration.files.json",
+      "manifest_sha256": "55997317adacac8d9f598e0008e06595c0c8502f837810f2fee51717da9feaad",
+      "complete_tar_read": true,
+      "elapsed_sec": 0.2
+    },
+    {
+      "name": "application_state.tar.gz",
+      "bytes": 19549,
+      "sha256": "72a729e31bd96c196e5e5839fd1820323069901fbd5e5790d9fb0169c3359f29",
+      "files": 7,
+      "manifest": "application_state.files.json",
+      "manifest_sha256": "27b7551419ddc1dd70a9bdfdf2ff548f34ea3d3b6aa7a572a9924a8b1cae3f4e",
+      "complete_tar_read": true,
+      "elapsed_sec": 0.01
+    },
+    {
+      "name": "latest_test_recording.tar.gz",
+      "bytes": 91862100,
+      "sha256": "a43f1ac45484a15667697c98f223ff5630afe7759ffddee5cbade1d41b1adbd0",
+      "files": 33,
+      "manifest": "latest_test_recording.files.json",
+      "manifest_sha256": "cab497063f2748ec3dfd8844af6aaa96e40a4e8b6d9ff61062f780574edc5dcb",
+      "complete_tar_read": true,
+      "elapsed_sec": 21.44
+    }
+  ],
+  "sqlite_integrity": "ok",
+  "ros_processes_running": false,
+  "latest_recording_name": "20261201_115219_full_system_S9H4yg",
+  "limitations": [
+    "No offline SD-card image created",
+    "No bare-metal restore performed",
+    "Cloud VM and Oracle wallet not accessible; not part of this capture",
+    "STM32 flash was not read; local source/HEX are captured separately"
+  ]
+}
